@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --color-background: #060e20;
+  --color-primary: #81ecff;
+  --color-primary-container: #00e3fd;
+  --color-on-primary: #005762;
+  --color-secondary: #a68cff;
+  --color-secondary-container: #591adc;
+  --color-tertiary: #ffa44c;
+  --color-surface-container-low: #091328;
+  --color-surface-container: #0f1930;
+  --color-surface-container-high: #141f38;
+  --color-surface-container-highest: #192540;
+  --color-on-surface: #dee5ff;
+  --color-on-surface-variant: #a3aac4;
+  --color-outline-variant: #40485d;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body selection:bg-primary/30;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(25, 37, 64, 0.4);
+    backdrop-filter: blur(20px);
+  }
+  
+  .inner-glow {
+    box-shadow: inset 0 2px 4px rgba(129, 236, 255, 0.1);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(129, 236, 255, 0.4);
+  }
+
+  .animate-breathing-glow {
+    animation: breathing-glow 4s ease-in-out infinite;
+  }
+
+  .animate-digital-flicker {
+    animation: digital-flicker 5s infinite;
+  }
+
+  .animate-data-blink {
+    animation: data-blink 2s ease-in-out infinite;
+  }
+}
+
+@keyframes breathing-glow {
+  0%, 100% { 
+    box-shadow: 0 0 60px rgba(129, 236, 255, 0.15); 
+    border-color: rgba(129, 236, 255, 0.1); 
+  }
+  50% { 
+    box-shadow: 0 0 100px rgba(129, 236, 255, 0.3); 
+    border-color: rgba(129, 236, 255, 0.4); 
+  }
+}
+
+@keyframes digital-flicker {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  98% { opacity: 1; filter: brightness(1); }
+  99% { opacity: 0.95; filter: brightness(1.2); }
+}
+
+@keyframes data-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
